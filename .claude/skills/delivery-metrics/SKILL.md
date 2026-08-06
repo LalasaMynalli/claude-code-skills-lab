@@ -1,5 +1,5 @@
 ---
-name: Delivery Metrics
+name: delivery-metrics
 description: Calculates and explains pull-request delivery metrics from
 the project's sample JSON data. Use when asked to calculate review
 turnaround, defect escape rate, or summarize delivery performance.

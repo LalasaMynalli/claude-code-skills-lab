@@ -27,6 +27,17 @@ def defect_escape_rate(production_defects: int, total_defects: int) -> float:
     return round((production_defects / total_defects) * 100, 2)
 
 
+def change_failure_rate(failed_deployments: int, total_deployments: int) -> float:
+    """Percentage of production deployments that resulted in failure."""
+    if failed_deployments < 0 or total_deployments < 0:
+        raise ValueError("deployment counts cannot be negative")
+    if failed_deployments > total_deployments:
+        raise ValueError("failed_deployments cannot exceed total_deployments")
+    if total_deployments == 0:
+        return 0.0
+    return round((failed_deployments / total_deployments) * 100, 2)
+
+
 def average(values: Iterable[float]) -> float:
     """Return the arithmetic mean for a non-empty iterable."""
     items = list(values)

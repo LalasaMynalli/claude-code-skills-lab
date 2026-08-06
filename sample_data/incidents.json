@@ -1,0 +1,93 @@
+[
+  {
+    "incident_id": "INC0012345",
+    "status": "open",
+    "category": "login-failure",
+    "title": "Users unable to log in via SSO",
+    "description": "Multiple users report 'Invalid credentials' errors when logging in via the corporate SSO portal starting around 08:15 UTC. Password resets do not resolve the issue. Affects users across multiple departments, not a single account.",
+    "affected_system": "auth-service",
+    "reported_at": "2026-07-28T08:20:00",
+    "resolved_at": null,
+    "root_cause": null,
+    "resolution": null,
+    "resolution_notes": "Auth service logs show a spike in 401 responses from the identity provider callback endpoint starting 08:14 UTC, correlated with a certificate rotation deployed at 08:10 UTC."
+  },
+  {
+    "incident_id": "INC0012399",
+    "status": "open",
+    "category": "app-reset-loop",
+    "title": "Mobile app continuously resets after login on iOS",
+    "description": "iOS users report the app returns to the splash screen repeatedly a few seconds after successful login. Android users are unaffected. Started shortly after the 2.14.0 app release went live.",
+    "affected_system": "mobile-client-ios",
+    "reported_at": "2026-08-01T14:05:00",
+    "resolved_at": null,
+    "root_cause": null,
+    "resolution": null,
+    "resolution_notes": "Crash logs show repeated SIGABRT with an uncaught exception in the session-token cache initializer, occurring immediately after the post-login profile fetch on iOS builds only."
+  },
+  {
+    "incident_id": "INC0011050",
+    "status": "resolved",
+    "category": "login-failure",
+    "title": "SSO login failures after certificate rotation",
+    "description": "Users across all departments could not log in via SSO. Errors traced to expired SAML signing certificate that was not renewed before rotation window closed.",
+    "affected_system": "auth-service",
+    "reported_at": "2026-03-10T07:40:00",
+    "resolved_at": "2026-03-10T09:15:00",
+    "root_cause": "SAML signing certificate on the identity provider expired; the auth-service had not been updated to trust the newly rotated certificate before the old one was retired.",
+    "resolution": "Re-issued and deployed the correct SAML signing certificate to auth-service, then restarted the auth-service pods to pick up the new trust chain.",
+    "resolution_notes": "Root cause confirmed via auth-service startup logs showing 'certificate trust chain invalid' errors from 07:38 UTC onward."
+  },
+  {
+    "incident_id": "INC0009871",
+    "status": "resolved",
+    "category": "login-failure",
+    "title": "Intermittent login failures due to rate limiting",
+    "description": "A subset of users behind a shared corporate NAT IP were blocked from logging in after a WAF rule misidentified normal traffic as a credential-stuffing attack.",
+    "affected_system": "auth-service",
+    "reported_at": "2025-11-02T16:00:00",
+    "resolved_at": "2025-11-02T17:30:00",
+    "root_cause": "WAF rate-limiting threshold was too aggressive for shared corporate NAT IPs, causing legitimate login attempts to be throttled as suspected credential stuffing.",
+    "resolution": "Raised the per-IP rate-limit threshold for the affected WAF rule and added an allowlist entry for the corporate NAT range.",
+    "resolution_notes": "Confirmed via WAF access logs showing 429 responses only for the affected NAT IP range."
+  },
+  {
+    "incident_id": "INC0010422",
+    "status": "resolved",
+    "category": "app-reset-loop",
+    "title": "Android app crash-looping after backend API version bump",
+    "description": "Android app instances began restarting repeatedly after a backend API contract change removed a field the app depended on during startup.",
+    "affected_system": "mobile-client-android",
+    "reported_at": "2025-12-15T10:00:00",
+    "resolved_at": "2025-12-15T12:45:00",
+    "root_cause": "Backend API v3 deployment dropped the 'session_ttl' field from the /profile response; older app builds crashed on a null-pointer dereference when parsing it during startup.",
+    "resolution": "Rolled back the /profile API deployment and added a backward-compatible default for 'session_ttl' before re-deploying.",
+    "resolution_notes": "Confirmed via crash reporting tool showing NullPointerException at ProfileParser.init immediately after the API deployment timestamp."
+  },
+  {
+    "incident_id": "INC0010988",
+    "status": "resolved",
+    "category": "app-reset-loop",
+    "title": "Service pods crash-looping due to memory limit",
+    "description": "Backend service pods repeatedly restarted under peak load. Kubernetes events showed OOMKilled terminations.",
+    "affected_system": "checkout-service",
+    "reported_at": "2026-01-20T13:00:00",
+    "resolved_at": "2026-01-20T15:10:00",
+    "root_cause": "A recently introduced in-memory cache had no eviction policy, causing unbounded memory growth under peak load until the container exceeded its memory limit and was OOMKilled.",
+    "resolution": "Added a bounded LRU eviction policy to the cache and increased the memory limit as a short-term buffer.",
+    "resolution_notes": "Confirmed via Kubernetes OOMKilled events and a memory-usage graph showing steady linear growth until the limit was hit."
+  },
+  {
+    "incident_id": "INC0012410",
+    "status": "open",
+    "category": "general",
+    "title": "Reports of slow checkout page load times",
+    "description": "Customers report the checkout page takes 10-15 seconds to load intermittently since yesterday afternoon. No errors reported, just slowness.",
+    "affected_system": "checkout-service",
+    "reported_at": "2026-08-02T09:30:00",
+    "resolved_at": null,
+    "root_cause": null,
+    "resolution": null,
+    "resolution_notes": "No log excerpt captured yet; ticket notes mention increased traffic from a marketing campaign starting the same day."
+  }
+]

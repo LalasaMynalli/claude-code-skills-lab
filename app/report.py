@@ -4,7 +4,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from app.metrics import defect_escape_rate, review_turnaround_hours
+from app.metrics import average, defect_escape_rate, review_turnaround_hours
 
 
 def load_pull_requests(path: Path) -> list[dict]:
@@ -25,7 +25,7 @@ def build_summary(records: list[dict]) -> dict:
 
     return {
         "pull_requests": len(records),
-        "average_review_turnaround_hours": round(sum(turnaround) / len(turnaround), 2),
+        "average_review_turnaround_hours": average(turnaround),
         "defect_escape_rate_percent": defect_escape_rate(
             production_defects, total_defects
         ),

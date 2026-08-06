@@ -10,7 +10,7 @@ This repository is a hands-on lab for learning Claude Code project instructions,
 
 ## Commands
 - Install: `python -m pip install -r requirements.txt`
-- Test: `python -m pytest -q`
+- Test: `.venv/Scripts/python.exe -m pytest -q` (bare `python -m pytest` may resolve to a system interpreter without pytest installed — use the venv interpreter explicitly)
 - Run report: `python -m app.report`
 
 ## Engineering conventions

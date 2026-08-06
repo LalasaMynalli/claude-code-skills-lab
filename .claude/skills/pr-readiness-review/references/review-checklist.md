@@ -7,8 +7,8 @@
 
 ## Testing
 - New business logic has unit tests.
-- Integration boundaries are identified.
-- Regression impact is described.
+- Integration boundaries are identified. [E.g. Developer mentions what others modules are impacted and changed accordingly]
+- Regression impact is described. [E.g. - Developer mentions that this change affects only module 1 leaving module 2 and module 3 intact]
 - Test claims are backed by command output.
 
 ## Delivery risk
