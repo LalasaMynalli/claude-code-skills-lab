@@ -44,3 +44,6 @@ def average(values: Iterable[float]) -> float:
     if not items:
         raise ValueError("values cannot be empty")
     return round(sum(items) / len(items), 2)
+
+def deployment_frequency(deployments: int, days: int) -> float:
+    return deployments / days
