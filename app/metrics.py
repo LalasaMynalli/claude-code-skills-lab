@@ -47,3 +47,5 @@ def average(values: Iterable[float]) -> float:
 
 def deployment_frequency(deployments: int, days: int) -> float:
     return deployments / days
+
+# Just a test
